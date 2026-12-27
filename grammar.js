@@ -122,6 +122,7 @@ module.exports = grammar({
         $.extern_server,
         $.extern_sql,
         $.config_block,
+        $.provide_block,
       )),
     ),
 
@@ -135,6 +136,35 @@ module.exports = grammar({
     ),
 
     config_entry: $ => seq(field('application', alias($.identifier, $.map_key)), ':', field('value', $._expression)),
+
+    // `provide { Store: App.Memory, Log as Audit: Console("audit"),
+    // Settings: once Main.load(), Tenant: scoped Shop("nobody") }`: what
+    // `= provided` parameters and fields are filled with. At the top of a
+    // file, and as a statement (`provide { Tenant: Shop(shop) }`, no `;`).
+    // `provide` is contextual.
+    provide_block: $ => seq(
+      alias('provide', $.provide),
+      '{',
+      optional(seq(commaSep1($.provide_entry), optional(','))),
+      '}',
+    ),
+
+    provide_entry: $ => seq(
+      field('type', $.type),
+      optional(seq('as', field('name', $.identifier))),
+      ':',
+      optional(field('mode', choice(alias('once', $.once), alias('scoped', $.scoped)))),
+      field('value', $._expression),
+    ),
+
+    // `= provided`, `= provided Reports`, `= provided ?? SystemClock()`:
+    // the default of a parameter or field, from the program's `provide`
+    // block (`provided` is contextual).
+    provided_value: $ => seq(
+      alias('provided', $.provided),
+      optional(field('name', $.identifier)),
+      optional(seq('??', field('fallback', $._expression))),
+    ),
 
     // `namespace System.Text;`: the module's full name is System.Text.Format.
     namespace_declaration: $ => seq('namespace', field('path', $.path), ';'),
@@ -281,6 +311,9 @@ module.exports = grammar({
     // `struct User(name: string, active: bool = true) { function* }`,
     // `struct Point(x: int, y: int);` (`struct` is contextual).
     struct_declaration: $ => seq(
+      // `provide struct DiskCheck(): Check`: the value for its type and
+      // its interfaces where nothing else is provided.
+      optional(field('provide', alias('provide', $.provide))),
       optional(field('partial', alias('partial', $.partial))),
       'struct',
       field('name', $.identifier),
@@ -409,6 +442,9 @@ module.exports = grammar({
     // `manual Room(city: _, number: _);`: a keyed server opened only by
     // `App.Room.start(...)` (`manual` is contextual).
     supervisor_child: $ => seq(
+      // `provide Users();`: the value for the server's interfaces and
+      // `server<Users>`.
+      optional(field('provide', alias('provide', $.provide))),
       optional(field('manual', alias('manual', $.manual))),
       field('value', choice($._expression, $.topic_value)),
       optional(seq('as', field('name', $.identifier))),
@@ -466,7 +502,7 @@ module.exports = grammar({
       ':',
       field('type', $.type),
       // A default: construction may leave the field out.
-      optional(seq('=', field('default', $._expression))),
+      optional(seq('=', field('default', choice($.provided_value, $._expression)))),
     ),
 
     // `type Result = (:ok, int) | (:error, string);` (`type` is contextual).
@@ -569,7 +605,7 @@ module.exports = grammar({
       ':',
       field('type', $.type),
       // `greeting: string = "Hello"`: a call may leave it out.
-      optional(seq('=', field('default', $._expression))),
+      optional(seq('=', field('default', choice($.provided_value, $._expression)))),
     ),
 
     // Types: int, int64, float, bool, void, atom, string, list<T>,
@@ -666,6 +702,7 @@ module.exports = grammar({
       prec(1, $.match_expression),
       prec(1, $.receive_expression),
       prec(1, $.spawn_block),
+      $.provide_block,
       $.let_statement,
       $.return_statement,
       $.if_statement,

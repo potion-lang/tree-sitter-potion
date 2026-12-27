@@ -7606,3 +7606,132 @@ module M {
             (html_text)
             (html_tag
               (html_tag_name))))))))
+
+================================================================================
+Provided values
+================================================================================
+
+provide {
+    Store: App.Memory,
+    Log as Audit: Console("audit"),
+    Settings: once Main.load(),
+    server<Users>: scoped App.Users,
+}
+supervisor App {
+    provide Users();
+    provide Topic<string, Msg>() as Chat;
+}
+provide struct DiskCheck(db: Db = provided Reports): Check;
+module M {
+    function f(log: Log = provided ?? Console("x"), provide: int): int {
+        provide { Tenant: Shop("lund") }
+        return provide;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (provide_block
+    (provide)
+    (provide_entry
+      (type
+        (identifier))
+      (field_expression
+        (identifier)
+        (field_name)))
+    (provide_entry
+      (type
+        (identifier))
+      (identifier)
+      (call_expression
+        (identifier)
+        (argument_list
+          (string
+            (string_content)))))
+    (provide_entry
+      (type
+        (identifier))
+      (once)
+      (call_expression
+        (remote_function
+          (identifier)
+          (identifier))
+        (argument_list)))
+    (provide_entry
+      (type
+        (generic_type
+          (identifier)
+          (type
+            (identifier))))
+      (scoped)
+      (field_expression
+        (identifier)
+        (field_name))))
+  (supervisor_declaration
+    (identifier)
+    (supervisor_body
+      (supervisor_child
+        (provide)
+        (call_expression
+          (identifier)
+          (argument_list)))
+      (supervisor_child
+        (provide)
+        (topic_value
+          (identifier)
+          (type
+            (identifier))
+          (type
+            (identifier))
+          (argument_list))
+        (identifier))))
+  (struct_declaration
+    (provide)
+    (identifier)
+    (struct_fields
+      (struct_field
+        (field_name)
+        (type
+          (identifier))
+        (provided_value
+          (provided)
+          (identifier))))
+    (type
+      (identifier)))
+  (module_declaration
+    (identifier)
+    (module_body
+      (function_declaration
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (identifier))
+            (provided_value
+              (provided)
+              (call_expression
+                (identifier)
+                (argument_list
+                  (string
+                    (string_content))))))
+          (parameter
+            (identifier)
+            (type
+              (identifier))))
+        (type
+          (identifier))
+        (block
+          (provide_block
+            (provide)
+            (provide_entry
+              (type
+                (identifier))
+              (call_expression
+                (identifier)
+                (argument_list
+                  (string
+                    (string_content))))))
+          (return_statement
+            (identifier)))))))
