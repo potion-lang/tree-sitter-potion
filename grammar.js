@@ -121,21 +121,9 @@ module.exports = grammar({
         $.extern_module,
         $.extern_server,
         $.extern_sql,
-        $.config_block,
         $.provide_block,
       )),
     ),
-
-    // `config { logger: [level: :info], shop: [url: Env.require("DB_URL")] }`:
-    // the settings of applications (`config` is a keyword only here).
-    config_block: $ => seq(
-      alias('config', $.config),
-      '{',
-      optional(seq(commaSep1($.config_entry), optional(','))),
-      '}',
-    ),
-
-    config_entry: $ => seq(field('application', alias($.identifier, $.map_key)), ':', field('value', $._expression)),
 
     // `provide { Store: App.Memory, Log as Audit: Console("audit"),
     // Settings: once Main.load(), Tenant: scoped Shop("nobody") }`: what
