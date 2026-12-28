@@ -7746,3 +7746,40 @@ module M {
           (identifier))
         (arrow_body
           (integer))))))
+
+================================================================================
+Native members in a struct body
+================================================================================
+
+struct Field(name: string) {
+    native type: unknown;
+    export native function of(value: unknown): unknown;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (identifier)
+    (struct_fields
+      (struct_field
+        (field_name)
+        (type
+          (identifier))))
+    (struct_body
+      (native_field
+        (native)
+        (field_name)
+        (type
+          (identifier)))
+      (function_declaration
+        (visibility)
+        (native)
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (identifier))))
+        (type
+          (identifier))))))

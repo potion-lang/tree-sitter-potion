@@ -455,8 +455,19 @@ module.exports = grammar({
 
     struct_body: $ => seq(
       '{',
-      repeat(choice($.const_declaration, $.function_declaration, $.type_declaration, $.struct_declaration, $.migrate_block, $.test_declaration)),
+      repeat(choice($.const_declaration, $.function_declaration, $.type_declaration, $.native_field, $.struct_declaration, $.migrate_block, $.test_declaration)),
       '}',
+    ),
+
+    // `native type: unknown;`: a member the compiler gives, in the body of a
+    // struct (lib/Field.potion only). Its name may be the word `type`.
+    native_field: $ => seq(
+      optional(field('visibility', $.visibility)),
+      field('native', $.native),
+      field('name', alias(choice($.identifier, 'type'), $.field_name)),
+      ':',
+      field('type', $.type),
+      ';',
     ),
 
     // `migrate 0.1 to 0.2 { upgrade total(total_cents: int): float { ... } }`:

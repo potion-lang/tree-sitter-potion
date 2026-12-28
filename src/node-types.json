@@ -9850,6 +9850,52 @@
     }
   },
   {
+    "type": "native_field",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "field_name",
+            "named": true
+          }
+        ]
+      },
+      "native": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "native",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      },
+      "visibility": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "visibility",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "negative_number",
     "named": true,
     "fields": {},
@@ -12387,6 +12433,10 @@
         },
         {
           "type": "migrate_block",
+          "named": true
+        },
+        {
+          "type": "native_field",
           "named": true
         },
         {
