@@ -7785,33 +7785,31 @@ interface Live<A> for T: Html.Renderable, Bag<A> {
 
 
 ================================================================================
-Native members in a struct body
+Native struct
 ================================================================================
 
-struct Field(name: string) {
-    native type: unknown;
-    export native function of(value: unknown): unknown;
+native struct Field(name: string, type: unknown) {
+    export function of(value: unknown): unknown;
 }
 
 --------------------------------------------------------------------------------
 
 (source_file
   (struct_declaration
+    (native)
     (identifier)
     (struct_fields
       (struct_field
         (field_name)
         (type
-          (identifier))))
-    (struct_body
-      (native_field
-        (native)
+          (identifier)))
+      (struct_field
         (field_name)
         (type
-          (identifier)))
+          (identifier))))
+    (struct_body
       (function_declaration
         (visibility)
-        (native)
         (identifier)
         (parameter_list
           (parameter
