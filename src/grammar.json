@@ -3137,6 +3137,10 @@
                 },
                 {
                   "type": "SYMBOL",
+                  "name": "rest_type"
+                },
+                {
+                  "type": "SYMBOL",
                   "name": "constrained_type_parameter"
                 }
               ]
@@ -3156,6 +3160,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "identifier"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "rest_type"
                       },
                       {
                         "type": "SYMBOL",
@@ -3250,6 +3258,10 @@
                 },
                 {
                   "type": "SYMBOL",
+                  "name": "rest_type"
+                },
+                {
+                  "type": "SYMBOL",
                   "name": "default_type_parameter"
                 }
               ]
@@ -3269,6 +3281,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "identifier"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "rest_type"
                       },
                       {
                         "type": "SYMBOL",
@@ -3415,6 +3431,18 @@
     "parameter": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "..."
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
         {
           "type": "FIELD",
           "name": "name",
@@ -3763,6 +3791,10 @@
                             },
                             {
                               "type": "SYMBOL",
+                              "name": "rest_type"
+                            },
+                            {
+                              "type": "SYMBOL",
                               "name": "rest_parameter"
                             }
                           ]
@@ -3786,6 +3818,10 @@
                                   {
                                     "type": "SYMBOL",
                                     "name": "type"
+                                  },
+                                  {
+                                    "type": "SYMBOL",
+                                    "name": "rest_type"
                                   },
                                   {
                                     "type": "SYMBOL",
@@ -3840,6 +3876,23 @@
     "rest_parameter": {
       "type": "STRING",
       "value": "..."
+    },
+    "rest_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "..."
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        }
+      ]
     },
     "_head_type": {
       "type": "CHOICE",
@@ -4025,6 +4078,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "rest_type"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "rest_parameter"
               }
             ]
@@ -4048,6 +4105,10 @@
                     {
                       "type": "SYMBOL",
                       "name": "type"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "rest_type"
                     },
                     {
                       "type": "SYMBOL",
@@ -7334,6 +7395,10 @@
                     {
                       "type": "SYMBOL",
                       "name": "named_argument"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "spread"
                     }
                   ]
                 },
@@ -7356,6 +7421,10 @@
                           {
                             "type": "SYMBOL",
                             "name": "named_argument"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "spread"
                           }
                         ]
                       }

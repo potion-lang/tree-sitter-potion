@@ -7664,3 +7664,85 @@ module M {
                     (string_content))))))
           (return_statement
             (identifier)))))))
+
+==================
+Any number of arguments
+==================
+
+module M {
+  type Task<...In> = Fn<...In, void>;
+  inline function call<T, ...A, R>(f: Fn<T, ...A, R>, ...args: A): R -> f(1, ...args);
+  function same<...A>(f: (int, ...A) -> int): int -> 1;
+}
+
+---
+
+(source_file
+  (module_declaration
+    (identifier)
+    (module_body
+      (type_declaration
+        (identifier)
+        (type_parameters
+          (rest_type
+            (identifier)))
+        (type
+          (generic_type
+            (identifier)
+            (rest_type
+              (identifier))
+            (type
+              (identifier)))))
+      (function_declaration
+        (inline)
+        (identifier)
+        (type_parameters
+          (identifier)
+          (rest_type
+            (identifier))
+          (identifier))
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (generic_type
+                (identifier)
+                (type
+                  (identifier))
+                (rest_type
+                  (identifier))
+                (type
+                  (identifier)))))
+          (parameter
+            (identifier)
+            (type
+              (identifier))))
+        (type
+          (identifier))
+        (arrow_body
+          (call_expression
+            (identifier)
+            (argument_list
+              (integer)
+              (spread
+                (identifier))))))
+      (function_declaration
+        (identifier)
+        (type_parameters
+          (rest_type
+            (identifier)))
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (function_type
+                (type
+                  (identifier))
+                (rest_type
+                  (identifier))
+                (type
+                  (identifier))))))
+        (type
+          (identifier))
+        (arrow_body
+          (integer))))))

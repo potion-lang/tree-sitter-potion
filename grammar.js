@@ -550,8 +550,8 @@ module.exports = grammar({
       $._function_end,
     ),
 
-    // `<T, U>` after a function or type name.
-    type_parameters: $ => seq('<', commaSep1(choice($.identifier, $.constrained_type_parameter)), optional(','), '>'),
+    // `<T, U>`, `<T, ...A>` after a function or type name.
+    type_parameters: $ => seq('<', commaSep1(choice($.identifier, $.rest_type, $.constrained_type_parameter)), optional(','), '>'),
 
     // `<T: Money & Node>`, `<T: number>`
     constrained_type_parameter: $ => seq(
@@ -565,7 +565,7 @@ module.exports = grammar({
     // last parameters may have a default.
     declared_type_parameters: $ => seq(
       '<',
-      commaSep1(choice($.identifier, $.default_type_parameter)),
+      commaSep1(choice($.identifier, $.rest_type, $.default_type_parameter)),
       optional(','),
       '>',
     ),
@@ -588,7 +588,9 @@ module.exports = grammar({
     parameter_list: $ => seq('(', commaSep(choice($.parameter, $.identifier, $._refutable_pattern)), ')'),
 
     // `area((w, h): (int, int))`: any pattern with a type.
+    // `...args: A`: the arguments from there on.
     parameter: $ => seq(
+      optional('...'),
       field('name', choice($.identifier, $.tuple_pattern, $.map_pattern, $.list_pattern, $.struct_pattern)),
       ':',
       field('type', $.type),
@@ -631,13 +633,17 @@ module.exports = grammar({
     // One `...` stands for any further parameters: `(..., Request) -> Reply`.
     function_type: $ => prec.right(-1, seq(
       '(',
-      optional(seq(commaSep1(field('parameter', choice($.type, $.rest_parameter))), optional(','))),
+      optional(seq(commaSep1(field('parameter', choice($.type, $.rest_type, $.rest_parameter))), optional(','))),
       ')',
       '->',
       field('return_type', $.type),
     )),
 
     rest_parameter: _ => '...',
+
+    // `...A`: any number of types, as a type parameter (`<...A, R>`) and
+    // among a function type's parameters (`Fn<...A, R>`).
+    rest_type: $ => seq('...', field('name', $.identifier)),
 
     // A type after a header's `:` (a return type, `receives`), a lambda's
     // `:` and a typed pattern's `q:`, where an arrow would end it: the arrow
@@ -670,8 +676,8 @@ module.exports = grammar({
     generic_type: $ => seq(
       field('name', choice($.identifier, $.qualified_type)),
       '<',
-      field('argument', choice($.type, $.rest_parameter)),
-      repeat(seq(',', field('argument', choice($.type, $.rest_parameter)))),
+      field('argument', choice($.type, $.rest_type, $.rest_parameter)),
+      repeat(seq(',', field('argument', choice($.type, $.rest_type, $.rest_parameter)))),
       '>',
     ),
 
@@ -1120,7 +1126,8 @@ module.exports = grammar({
       field('name', $.identifier),
     ),
 
-    argument_list: $ => seq('(', commaSep(choice($._expression, $.named_argument)), optional(','), ')'),
+    // (`...args` passes on such a parameter)
+    argument_list: $ => seq('(', commaSep(choice($._expression, $.named_argument, $.spread)), optional(','), ')'),
 
     // `User("Ada", age: 36)`: a field by name (struct construction).
     named_argument: $ => seq(
