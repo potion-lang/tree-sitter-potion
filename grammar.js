@@ -328,6 +328,8 @@ module.exports = grammar({
       optional(field('type_parameters', alias($.declared_type_parameters, $.type_parameters))),
       'for',
       field('self', choice($.identifier, alias('server', $.identifier))),
+      // `interface Live for T: Html.Renderable`: the ones it is made from.
+      optional($._implements),
       field('body', $.interface_body),
     ),
 

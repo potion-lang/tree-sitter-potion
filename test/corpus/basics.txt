@@ -7746,3 +7746,39 @@ module M {
           (identifier))
         (arrow_body
           (integer))))))
+
+==================
+An interface made from others
+==================
+
+interface Live<A> for T: Html.Renderable, Bag<A> {
+    function init(c: T): T;
+}
+
+---
+
+(source_file
+  (interface_declaration
+    (identifier)
+    (type_parameters
+      (identifier))
+    (identifier)
+    (type
+      (qualified_type
+        (identifier)
+        (identifier)))
+    (type
+      (generic_type
+        (identifier)
+        (type
+          (identifier))))
+    (interface_body
+      (function_declaration
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (identifier))))
+        (type
+          (identifier))))))
