@@ -360,6 +360,8 @@ module.exports = grammar({
       optional(field('partial', alias('partial', $.partial))),
       'server',
       field('name', $.identifier),
+      // `server Cache<K, V>(...)`
+      optional(field('type_parameters', alias($.declared_type_parameters, $.type_parameters))),
       // (not in another part of a `partial server`)
       optional(seq(field('fields', $.server_fields), optional($._implements))),
       field('body', $.server_body),

@@ -7899,3 +7899,102 @@ module Mail {
             (identifier)
             (type
               (identifier))))))))
+
+==================
+Generic servers
+==================
+
+server Cache<K, V = int>(items: map<K, V> = {}): Store<K, V> {
+    export call get(state: Cache<K, V>, key: K): Option<V> -> Map.get(state.items, key);
+}
+supervisor App {
+    Cache<int, User>() as Users;
+    manual Cache<string>(limit: _);
+}
+
+---
+
+(source_file
+  (server_declaration
+    (identifier)
+    (type_parameters
+      (identifier)
+      (default_type_parameter
+        (identifier)
+        (type
+          (identifier))))
+    (server_fields
+      (struct_field
+        (field_name)
+        (type
+          (generic_type
+            (identifier)
+            (type
+              (identifier))
+            (type
+              (identifier))))
+        (map)))
+    (type
+      (generic_type
+        (identifier)
+        (type
+          (identifier))
+        (type
+          (identifier))))
+    (server_body
+      (handler_declaration
+        (visibility)
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (generic_type
+                (identifier)
+                (type
+                  (identifier))
+                (type
+                  (identifier)))))
+          (parameter
+            (identifier)
+            (type
+              (identifier))))
+        (type
+          (generic_type
+            (identifier)
+            (type
+              (identifier))))
+        (arrow_body
+          (call_expression
+            (remote_function
+              (identifier)
+              (identifier))
+            (argument_list
+              (field_expression
+                (identifier)
+                (field_name))
+              (identifier)))))))
+  (supervisor_declaration
+    (identifier)
+    (supervisor_body
+      (supervisor_child
+        (call_expression
+          (identifier)
+          (type_arguments
+            (type
+              (identifier))
+            (type
+              (identifier)))
+          (argument_list))
+        (identifier))
+      (supervisor_child
+        (manual)
+        (call_expression
+          (identifier)
+          (type_arguments
+            (type
+              (identifier)))
+          (argument_list
+            (named_argument
+              (field_name)
+              (identifier))))))))
