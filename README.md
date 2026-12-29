@@ -1,8 +1,8 @@
 # tree-sitter-potion
 
-The [tree-sitter](https://tree-sitter.github.io) grammar for [Potion](https://github.com/potion-language/potion), with queries
+The [tree-sitter](https://tree-sitter.github.io) grammar for [Potion](https://github.com/potion-lang/potion), with queries
 for highlighting, indentation, brackets, the outline and text objects.
-[The Zed extension](https://github.com/potion-language/zed-potion) uses it.
+[The Zed extension](https://github.com/potion-lang/zed-potion) uses it.
 
 ```bash
 npm install          # the tree-sitter CLI, once
