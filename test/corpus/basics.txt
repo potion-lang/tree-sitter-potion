@@ -7783,7 +7783,6 @@ interface Live<A> for T: Html.Renderable, Bag<A> {
         (type
           (identifier))))))
 
-
 ================================================================================
 Native struct
 ================================================================================
@@ -7859,3 +7858,44 @@ module A {
             (integer))
           (assignment_statement
             (identifier)))))))
+
+================================================================================
+A file as a constant
+================================================================================
+
+module Mail {
+    @embed("welcome.txt")
+    const WELCOME: string;
+    @embed("plans.json") export const PLANS: list<Plan>;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module_declaration
+    (identifier)
+    (module_body
+      (const_declaration
+        (annotation
+          (path
+            (identifier))
+          (argument_list
+            (string
+              (string_content))))
+        (identifier)
+        (type
+          (identifier)))
+      (const_declaration
+        (annotation
+          (path
+            (identifier))
+          (argument_list
+            (string
+              (string_content))))
+        (visibility)
+        (identifier)
+        (type
+          (generic_type
+            (identifier)
+            (type
+              (identifier))))))))

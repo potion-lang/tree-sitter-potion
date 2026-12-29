@@ -841,13 +841,14 @@ module.exports = grammar({
 
     // `export const READ = 0b100;` in a module, struct or server: computed
     // when compiling; its name (in capitals) is its value in patterns too.
+    // `@embed("welcome.txt") const WELCOME: string;`: the value is a file's.
     const_declaration: $ => seq(
+      repeat(field('annotation', $.annotation)),
       optional(field('visibility', $.visibility)),
       'const',
       field('name', $.identifier),
       optional(seq(':', field('type', $.type))),
-      '=',
-      field('value', $._expression),
+      optional(seq('=', field('value', $._expression))),
       ';',
     ),
 
