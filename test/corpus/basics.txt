@@ -7818,3 +7818,44 @@ native struct Field(name: string, type: unknown) {
               (identifier))))
         (type
           (identifier))))))
+
+================================================================================
+Assert before a list or a negative number, and a variable named assert
+================================================================================
+
+module A {
+    test "t" {
+        assert [1] == xs;
+        assert -1 == n;
+        assert -= 1;
+        assert--;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module_declaration
+    (identifier)
+    (module_body
+      (test_declaration
+        (string
+          (string_content))
+        (block
+          (assert_statement
+            (assert)
+            (binary_expression
+              (list
+                (integer))
+              (identifier)))
+          (assert_statement
+            (assert)
+            (binary_expression
+              (unary_expression
+                (integer))
+              (identifier)))
+          (assignment_statement
+            (identifier)
+            (integer))
+          (assignment_statement
+            (identifier)))))))

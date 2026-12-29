@@ -741,8 +741,8 @@ module.exports = grammar({
     _assignment: $ => seq(
       // `unchecked menu[drink] += 1;`
       optional(field('unchecked', $.unchecked)),
-      // (`defer = 2;`: a variable named `defer`)
-      field('name', choice($.identifier, alias('defer', $.identifier), $.field_expression, $.index_expression)),
+      // (`defer = 2;`, `assert -= 1;`: variables named `defer`, `assert`)
+      field('name', choice($.identifier, alias('defer', $.identifier), alias('assert', $.identifier), $.field_expression, $.index_expression)),
       choice(
         seq(field('operator', choice('=', '+=', '-=', '*=', '/=', '&=', '|=', '^=', '<<=', '>>=', '??=')), field('value', $._expression)),
         field('operator', choice('++', '--')),
