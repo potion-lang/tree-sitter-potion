@@ -6818,6 +6818,32 @@
     }
   },
   {
+    "type": "keyed_type",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "keyword_entry",
     "named": true,
     "fields": {
@@ -13734,6 +13760,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "keyed_type",
           "named": true
         },
         {

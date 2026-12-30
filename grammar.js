@@ -48,6 +48,8 @@ module.exports = grammar({
     [$.struct_pattern, $._expression],
     [$.bytes_pattern, $.bytes_literal],
     [$.negative_number, $._expression],
+    // `(m[k])`: a value, or the type of a cast
+    [$._expression, $.keyed_type],
     [$.list_pattern, $.list],
     [$._pattern, $._expression, $.lambda_parameter],
     [$.map_pattern_entry, $.map_entry],
@@ -613,6 +615,7 @@ module.exports = grammar({
       $.identifier,
       $.qualified_type,
       $.generic_type,
+      $.keyed_type,
       $.tuple_type,
       $.atom,
       $.union_type,
@@ -660,6 +663,7 @@ module.exports = grammar({
       $.identifier,
       $.qualified_type,
       $.generic_type,
+      $.keyed_type,
       $.tuple_type,
       $.atom,
       alias($._head_union_type, $.union_type),
@@ -671,6 +675,10 @@ module.exports = grammar({
     _head_union_type: $ => prec.left(seq(alias($._head_type, $.type), '|', alias($._head_type, $.type))),
 
     parenthesized_type: $ => seq('(', $.type, ')'),
+
+    // `E[K]`: the type of what stands beside key `K` in an `E`, two type
+    // parameters.
+    keyed_type: $ => prec.dynamic(-1, seq(field('type', $.identifier), '[', field('key', $.identifier), ']')),
 
     // `Shop.Price`, `Store.Shop.Tagged`: a type exported by another module.
     qualified_type: $ => seq(
