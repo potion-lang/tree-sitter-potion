@@ -8047,3 +8047,69 @@ module M {
                 (parenthesized_expression
                   (identifier))
                 (integer)))))))))
+
+================
+Types by key
+================
+
+module M {
+    export function get<E, K: atom>(xs: list<E>, key: K, other: E[K]): Option<E[K]> {
+        const n = (prices[key]);
+        return Ok(m[key]);
+    }
+}
+
+---
+
+(source_file
+  (module_declaration
+    (identifier)
+    (module_body
+      (function_declaration
+        (visibility)
+        (identifier)
+        (type_parameters
+          (identifier)
+          (constrained_type_parameter
+            (identifier)
+            (type
+              (identifier))))
+        (parameter_list
+          (parameter
+            (identifier)
+            (type
+              (generic_type
+                (identifier)
+                (type
+                  (identifier)))))
+          (parameter
+            (identifier)
+            (type
+              (identifier)))
+          (parameter
+            (identifier)
+            (type
+              (keyed_type
+                (identifier)
+                (identifier)))))
+        (type
+          (generic_type
+            (identifier)
+            (type
+              (keyed_type
+                (identifier)
+                (identifier)))))
+        (block
+          (let_statement
+            (identifier)
+            (parenthesized_expression
+              (index_expression
+                (identifier)
+                (identifier))))
+          (return_statement
+            (call_expression
+              (identifier)
+              (argument_list
+                (index_expression
+                  (identifier)
+                  (identifier))))))))))
