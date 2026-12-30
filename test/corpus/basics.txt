@@ -7998,3 +7998,52 @@ supervisor App {
             (named_argument
               (field_name)
               (identifier))))))))
+
+================================================================================
+Casts to named types
+================================================================================
+
+module M {
+    function f(): void {
+        return [(Decimal) "19.90", (string) (Shop.Money) x, (Box<int>) f(x), (LIMIT) - 5];
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module_declaration
+    (identifier)
+    (module_body
+      (function_declaration
+        (identifier)
+        (parameter_list)
+        (type
+          (identifier))
+        (block
+          (return_statement
+            (list
+              (cast_expression
+                (type)
+                (string
+                  (string_content)))
+              (cast_expression
+                (type)
+                (cast_expression
+                  (type
+                    (identifier)
+                    (identifier))
+                  (identifier)))
+              (cast_expression
+                (type
+                  (identifier)
+                  (type
+                    (identifier)))
+                (call_expression
+                  (identifier)
+                  (argument_list
+                    (identifier))))
+              (binary_expression
+                (parenthesized_expression
+                  (identifier))
+                (integer)))))))))

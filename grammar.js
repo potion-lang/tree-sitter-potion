@@ -89,6 +89,7 @@ module.exports = grammar({
     [$.type, $._expression, $.cast_expression, $.lambda_parameter],
     [$.type, $._pattern, $._expression, $.cast_expression, $.lambda_parameter],
     [$._expression, $.cast_expression],
+    [$.type, $.cast_expression],
     [$._expression, $.cast_expression, $.call_expression],
     [$._expression, $.cast_expression, $.remote_function],
     [$._pattern, $._expression, $.cast_expression, $.lambda_parameter],
@@ -1099,13 +1100,14 @@ module.exports = grammar({
         ')',
         field('value', $._expression),
       )),
-      // `(T) n`: a `number` type parameter (a capitalized name, and only
-      // when nothing else parses: `(x) -> x`, `(a) - b` stay as they are)
+      // `(T) n`, `(Decimal) "19.90"`, `(Shop.Money) x`, `(Box<int>) x`: a type
+      // parameter or a named type (only when nothing else parses: `(x) -> x`,
+      // `(a) - b` stay as they are)
       prec.dynamic(-1, seq(
         '(',
-        field('type', alias($.identifier, $.type)),
+        field('type', alias(choice($.identifier, $.qualified_type, $.generic_type), $.type)),
         ')',
-        field('value', choice($.identifier, $.integer, $.float, $.call_expression, $.method_call_expression, $.field_expression, $.parenthesized_expression)),
+        field('value', choice($.identifier, $.integer, $.float, $.string, $.call_expression, $.method_call_expression, $.field_expression, $.parenthesized_expression, $.cast_expression)),
       )),
     ),
 

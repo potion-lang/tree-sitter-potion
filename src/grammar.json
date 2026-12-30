@@ -7237,8 +7237,21 @@
                 "content": {
                   "type": "ALIAS",
                   "content": {
-                    "type": "SYMBOL",
-                    "name": "identifier"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "identifier"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "qualified_type"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "generic_type"
+                      }
+                    ]
                   },
                   "named": true,
                   "value": "type"
@@ -7268,6 +7281,10 @@
                     },
                     {
                       "type": "SYMBOL",
+                      "name": "string"
+                    },
+                    {
+                      "type": "SYMBOL",
                       "name": "call_expression"
                     },
                     {
@@ -7281,6 +7298,10 @@
                     {
                       "type": "SYMBOL",
                       "name": "parenthesized_expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "cast_expression"
                     }
                   ]
                 }
@@ -10366,6 +10387,10 @@
     ],
     [
       "_expression",
+      "cast_expression"
+    ],
+    [
+      "type",
       "cast_expression"
     ],
     [
