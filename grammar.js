@@ -114,8 +114,11 @@ module.exports = grammar({
   rules: {
     source_file: $ => seq(
       optional($.namespace_declaration),
-      repeat($.use_declaration),
+      // (`use` lines come first; the compiler says so. `@Allow.unused_use`
+      // may be above one, or above a declaration.)
       repeat(choice(
+        $.use_declaration,
+        $.annotation,
         $.module_declaration,
         $.struct_declaration,
         $.interface_declaration,
@@ -219,6 +222,7 @@ module.exports = grammar({
     // `export struct Conn(method: string, status: int | #nil);` in an
     // `extern elixir module`: an Elixir struct's listed fields.
     extern_struct: $ => seq(
+      repeat(field('annotation', $.annotation)),
       optional(field('visibility', $.visibility)),
       'struct',
       field('name', $.identifier),
@@ -293,6 +297,7 @@ module.exports = grammar({
     // `test "adds" { ... }`, `test "hears" receives int { ... }` (in
     // `*.test.potion` files; `test` is contextual).
     test_declaration: $ => seq(
+      repeat(field('annotation', $.annotation)),
       'test',
       field('name', $.string),
       optional(seq('receives', field('receives', alias($._head_type, $.type)))),
@@ -405,6 +410,7 @@ module.exports = grammar({
         $._function_end,
       ),
       seq(
+        repeat(field('annotation', $.annotation)),
         field('kind', 'receive'),
         field('parameters', $.parameter_list),
         optional(seq(':', field('return_type', alias($._head_type, $.type)))),
@@ -440,6 +446,7 @@ module.exports = grammar({
     // `manual Room(city: _, number: _);`: a keyed server opened only by
     // `App.Room.start(...)` (`manual` is contextual).
     supervisor_child: $ => seq(
+      repeat(field('annotation', $.annotation)),
       // `provide Users();`: the value for the server's interfaces and
       // `server<Users>`.
       optional(field('provide', alias('provide', $.provide))),
@@ -465,13 +472,14 @@ module.exports = grammar({
 
     struct_body: $ => seq(
       '{',
-      repeat(choice($.const_declaration, $.function_declaration, $.type_declaration, $.struct_declaration, $.migrate_block, $.test_declaration)),
+      repeat(choice($.const_declaration, $.function_declaration, $.type_declaration, seq(repeat(field('annotation', $.annotation)), $.struct_declaration), $.migrate_block, $.test_declaration)),
       '}',
     ),
 
     // `migrate 0.1 to 0.2 { upgrade total(total_cents: int): float { ... } }`:
     // converting the state between versions (`migrate` is contextual).
     migrate_block: $ => seq(
+      repeat(field('annotation', $.annotation)),
       'migrate',
       field('from', $.version),
       'to',
@@ -505,6 +513,7 @@ module.exports = grammar({
 
     // `type Result = (:ok, int) | (:error, string);` (`type` is contextual).
     type_declaration: $ => seq(
+      repeat(field('annotation', $.annotation)),
       // `export type`: usable from other modules as `Module.Name`.
       optional(field('visibility', $.visibility)),
       choice(
@@ -531,13 +540,14 @@ module.exports = grammar({
     native: _ => 'native',
 
     // `@Http.get("/orders/{id}")`, `@annotation<Field>`, `@deprecated("x")`:
-    // above a function, or before a struct field.
-    annotation: $ => seq(
+    // above a function, or before a struct field (`@Allow.unused_use` above
+    // other lines too).
+    annotation: $ => prec.right(seq(
       '@',
       field('name', $.path),
       optional(field('type_arguments', $.type_arguments)),
       optional(field('arguments', $.argument_list)),
-    ),
+    )),
 
     function_declaration: $ => seq(
       repeat(field('annotation', $.annotation)),
@@ -705,7 +715,8 @@ module.exports = grammar({
       ')',
     ),
 
-    block: $ => seq('{', repeat($._statement), '}'),
+    // `@Allow.prefer_const` above a statement is about it.
+    block: $ => seq('{', repeat(choice($.annotation, $._statement)), '}'),
 
     _statement: $ => choice(
       // A `match` statement needs no `;`.

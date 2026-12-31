@@ -8113,3 +8113,58 @@ module M {
                 (index_expression
                   (identifier)
                   (identifier))))))))))
+
+==================
+annotations above statements, use lines and declarations
+==================
+
+@Allow.unused_use
+use Shop.Items;
+
+@Allow.unused_function
+module M {
+    @Allow.unused_result(in_callers: true)
+    export function f() {
+        @Allow.prefer_const
+        let x = 1;
+    }
+}
+
+---
+
+(source_file
+  (annotation
+    (path
+      (identifier)
+      (identifier)))
+  (use_declaration
+    (path
+      (identifier)
+      (identifier)))
+  (annotation
+    (path
+      (identifier)
+      (identifier)))
+  (module_declaration
+    (identifier)
+    (module_body
+      (function_declaration
+        (annotation
+          (path
+            (identifier)
+            (identifier))
+          (argument_list
+            (named_argument
+              (field_name)
+              (boolean))))
+        (visibility)
+        (identifier)
+        (parameter_list)
+        (block
+          (annotation
+            (path
+              (identifier)
+              (identifier)))
+          (let_statement
+            (identifier)
+            (integer)))))))

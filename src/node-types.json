@@ -1660,6 +1660,10 @@
       "required": false,
       "types": [
         {
+          "type": "annotation",
+          "named": true
+        },
+        {
           "type": "assert_statement",
           "named": true
         },
@@ -4111,6 +4115,16 @@
     "type": "extern_struct",
     "named": true,
     "fields": {
+      "annotation": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "annotation",
+            "named": true
+          }
+        ]
+      },
       "fields": {
         "multiple": false,
         "required": true,
@@ -9536,6 +9550,16 @@
     "type": "migrate_block",
     "named": true,
     "fields": {
+      "annotation": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "annotation",
+            "named": true
+          }
+        ]
+      },
       "from": {
         "multiple": false,
         "required": true,
@@ -11773,6 +11797,10 @@
       "required": false,
       "types": [
         {
+          "type": "annotation",
+          "named": true
+        },
+        {
           "type": "extern_module",
           "named": true
         },
@@ -12428,7 +12456,18 @@
   {
     "type": "struct_body",
     "named": true,
-    "fields": {},
+    "fields": {
+      "annotation": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "annotation",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -12974,6 +13013,16 @@
     "type": "supervisor_child",
     "named": true,
     "fields": {
+      "annotation": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "annotation",
+            "named": true
+          }
+        ]
+      },
       "idle_timeout": {
         "multiple": false,
         "required": false,
@@ -13206,6 +13255,16 @@
     "type": "test_declaration",
     "named": true,
     "fields": {
+      "annotation": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "annotation",
+            "named": true
+          }
+        ]
+      },
       "body": {
         "multiple": false,
         "required": true,
@@ -13812,6 +13871,16 @@
     "type": "type_declaration",
     "named": true,
     "fields": {
+      "annotation": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "annotation",
+            "named": true
+          }
+        ]
+      },
       "converts_to": {
         "multiple": false,
         "required": false,
